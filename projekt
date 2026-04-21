@@ -1,0 +1,22 @@
+from psychopy import visual, core, event
+import random
+
+win = visual.Window([800,600])
+stimuli = ['X','O','A','B']
+
+for i in range(20):
+    letter = random.choice(stimuli)
+    text = visual.TextStim(win, text=letter)
+    
+    text.draw()
+    win.flip()
+    
+    timer = core.Clock()
+    keys = event.waitKeys(maxWait=2, keyList=['space'], timeStamped=timer)
+    
+    print(letter, keys)
+    
+    core.wait(0.5)
+
+win.close()
+
